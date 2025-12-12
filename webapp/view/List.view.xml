@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="fiorisample.controller.List"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"
+    displayBlock="true">
+
+    <Page title="Employee List">
+
+        <content>
+
+            <!-- ==================================================
+                 FILTER BAR 
+            =================================================== -->
+            <fb:FilterBar id="fb" search="onSearch">
+
+                <fb:filterItems>
+
+                    <fb:FilterItem name="EmpId" label="Employee ID">
+                        <fb:control>
+                            <Input id="fEmpId"/>
+                        </fb:control>
+                    </fb:FilterItem>
+
+                    <fb:FilterItem name="Name" label="Name">
+                        <fb:control>
+                            <Input id="fName"/>
+                        </fb:control>
+                    </fb:FilterItem>
+
+                </fb:filterItems>
+
+            </fb:FilterBar>
+
+
+            <!-- ==================================================
+                 ACTION BUTTONS
+            =================================================== -->
+            <HBox class="sapUiSmallMargin" justifyContent="SpaceBetween">
+                <Button text="Create Employee" type="Emphasized" press="onCreate"/>
+                <Button text="Update Selected" press="onUpdate"/>
+            </HBox>
+
+
+            <!-- ==================================================
+                 EMPLOYEE TABLE
+            =================================================== -->
+            <Table id="empTable" items="{/EMPLOYEESet}" mode="SingleSelect">
+                <columns>
+                    <Column><Text text="Emp ID"/></Column>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Dept"/></Column>
+                    <Column><Text text="Actions"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Navigation" press="onNavToObject">
+                        <cells>
+                            <Text text="{EmpId}"/>
+                            <Text text="{Name}"/>
+                            <Text text="{Dept}"/>
+                            <Button text="Delete" type="Reject" press="onDelete"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

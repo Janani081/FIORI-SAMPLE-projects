@@ -1,0 +1,30 @@
+<mvc:View
+    controllerName="fiorisample.controller.Object"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.ui.layout.form">
+
+    <Page title="Employee Details">
+        <content>
+            <f:SimpleForm editable="true">
+
+                <Label text="EmpId"/>
+                <Input id="oEmpId" editable="false"/>
+
+                <Label text="Name"/>
+                <Input id="oName"/>
+
+                <Label text="Dept"/>
+                <Input id="oDept"/>
+
+            </f:SimpleForm>
+
+            <HBox>
+                <Button text="Save" type="Emphasized" press=".onSave"/>
+                <Button text="Delete" type="Reject" press=".onDelete"/>
+                <Button text="Back" press=".onNavBack"/>
+            </HBox>
+
+        </content>
+    </Page>
+
+</mvc:View>
