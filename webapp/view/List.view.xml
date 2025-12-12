@@ -50,6 +50,7 @@
                     <Column><Text text="Emp ID"/></Column>
                     <Column><Text text="Name"/></Column>
                     <Column><Text text="Dept"/></Column>
+                    <Column><Text text="Dept1"/></Column>
                     <Column><Text text="Actions"/></Column>
                 </columns>
 
@@ -59,6 +60,7 @@
                             <Text text="{EmpId}"/>
                             <Text text="{Name}"/>
                             <Text text="{Dept}"/>
+                             <Text text="{Dept}"/>
                             <Button text="Delete" type="Reject" press="onDelete"/>
                         </cells>
                     </ColumnListItem>
